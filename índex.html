@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDITE: nome da associação e descrição que aparecem no Google -->
+<title>Associação Vila Nova – Moradores e amigos do bairro</title>
+<meta name="description" content="Associação de moradores da Vila Nova: atividades, agenda, prestação de contas e como participar.">
+<style>
+:root{
+  --bg:#f6f8f4; --paper:#ffffff; --ink:#1b2a23; --muted:#52645a; --line:#d5ded8;
+  --green:#1d5a43; --green-ink:#ffffff; --sun:#f2b632; --sun-ink:#2a2005;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1713; --paper:#16221c; --ink:#e6eee9; --muted:#9db0a5; --line:#273a31; --green:#59b894; --green-ink:#0b1510;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.65 var(--sans)}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h2{font-size:1.75rem;margin-bottom:1rem}
+section{padding:3rem 0 0}
+
+/* Topo */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding-top:1rem;padding-bottom:1rem}
+.brand{font:700 1.15rem var(--serif);color:var(--ink);text-decoration:none}
+.top ul{display:flex;flex-wrap:wrap;gap:1.1rem;list-style:none;margin:0;padding:0}
+.top ul a{color:var(--muted);text-decoration:none}
+.top ul a:hover{color:var(--green);text-decoration:underline}
+
+/* Abertura */
+.hero{padding:3.5rem 0 1rem}
+.hero h1{font-size:clamp(2.2rem,7vw,3.4rem);letter-spacing:-.02em;max-width:36rem}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1rem 0 1.6rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:4px;border:2px solid var(--green);background:var(--green);color:var(--green-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:none;color:var(--green)}
+.btn.alt:hover{background:var(--green);color:var(--green-ink);filter:none}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.stripe{height:.5rem;background:var(--sun);margin-top:3rem}
+
+/* Atividades */
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.acts li{border-left:4px solid var(--sun);padding:.2rem 0 .2rem 1rem}
+.acts h3{font-size:1.15rem;margin-bottom:.25rem}
+.acts p{margin:0;color:var(--muted)}
+
+/* Agenda */
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:flex;gap:1.1rem;padding:1rem 0;border-top:1px solid var(--line);align-items:flex-start}
+.agenda li:last-child{border-bottom:1px solid var(--line)}
+.date{flex:none;width:4.2rem;text-align:center;background:var(--green);color:var(--green-ink);border-radius:4px;padding:.4rem 0;font-family:var(--serif);line-height:1.1}
+.date b{display:block;font-size:1.7rem}
+.date span{font-size:.9rem}
+.agenda h3{font-size:1.1rem;margin-bottom:.15rem}
+.agenda p{margin:0;color:var(--muted)}
+
+/* Formulário */
+form{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.4rem;display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;padding:.6rem .7rem;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:5.5rem;resize:vertical}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+
+/* Dúvidas e transparência */
+details{border-top:1px solid var(--line);padding:.9rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0;color:var(--muted)}
+.docs{list-style:none;margin:0;padding:0}
+.docs li{padding:.55rem 0;border-top:1px solid var(--line)}
+.docs li:last-child{border-bottom:1px solid var(--line)}
+
+footer{margin-top:4rem;padding:2rem 0;background:var(--paper);border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+footer p{margin:.2rem 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <!-- EDITE: nome curto da associação -->
+    <a class="brand" href="#">Associação Vila Nova</a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#sobre">Quem somos</a></li>
+        <li><a href="#atividades">Atividades</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#transparencia">Transparência</a></li>
+        <li><a href="#associe-se">Associe-se</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <!-- EDITE: frase principal e uma explicação curta de quem vocês são -->
+    <h1>Um bairro mais forte quando os vizinhos se juntam.</h1>
+    <p>Somos uma associação de moradores que organiza ações, defende melhorias e cuida do que é de todos.</p>
+    <div class="cta">
+      <a class="btn" href="#associe-se">Quero me associar</a>
+      <a class="btn alt" href="#agenda">Ver próximas atividades</a>
+    </div>
+  </div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <section id="sobre">
+    <h2>Quem somos</h2>
+    <!-- EDITE: ano de fundação, missão e quem pode participar -->
+    <p>A Associação Vila Nova foi fundada em 2010 por moradores que queriam resolver problemas do bairro em conjunto. Hoje reunimos famílias, comerciantes e voluntários em torno de segurança, cultura e cuidado com os espaços públicos.</p>
+    <p>Qualquer pessoa que more ou trabalhe na região pode participar, sem custo para frequentar as atividades abertas.</p>
+  </section>
+
+  <section id="atividades">
+    <h2>O que fazemos</h2>
+    <!-- EDITE: troque pelas atividades reais. Copie e cole um <li> para adicionar outra. -->
+    <ul class="acts">
+      <li>
+        <h3>Mutirão da praça</h3>
+        <p>Limpeza e plantio no primeiro sábado de cada mês.</p>
+      </li>
+      <li>
+        <h3>Reforço escolar</h3>
+        <p>Voluntários ajudam crianças do bairro com as lições.</p>
+      </li>
+      <li>
+        <h3>Reuniões abertas</h3>
+        <p>Moradores levam demandas e votam as prioridades.</p>
+      </li>
+      <li>
+        <h3>Feira cultural</h3>
+        <p>Música, artesanato e comida local, duas vezes por ano.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="agenda">
+    <h2>Próximas atividades</h2>
+    <!-- EDITE: datas, títulos e locais. Apague o que já passou. -->
+    <ul class="agenda">
+      <li>
+        <div class="date"><b>06</b><span>dez</span></div>
+        <div>
+          <h3>Mutirão da praça</h3>
+          <p>9h, Praça Central. Traga luvas e disposição.</p>
+        </div>
+      </li>
+      <li>
+        <div class="date"><b>13</b><span>dez</span></div>
+        <div>
+          <h3>Assembleia de fim de ano</h3>
+          <p>19h, salão da igreja. Prestação de contas e eleição da diretoria.</p>
+        </div>
+      </li>
+      <li>
+        <div class="date"><b>20</b><span>dez</span></div>
+        <div>
+          <h3>Feira cultural de Natal</h3>
+          <p>10h às 17h, Rua das Flores.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="transparencia">
+    <h2>Transparência</h2>
+    <p>Prestar contas é parte do compromisso com quem apoia a associação.</p>
+    <!-- EDITE: troque href pelos links dos PDFs (podem ficar na mesma pasta do site). -->
+    <ul class="docs">
+      <li><a href="estatuto.pdf">Estatuto social</a></li>
+      <li><a href="ata-ultima-assembleia.pdf">Ata da última assembleia</a></li>
+      <li><a href="prestacao-de-contas-2026.pdf">Prestação de contas 2026</a></li>
+    </ul>
+  </section>
+
+  <section id="associe-se">
+    <h2>Associe-se</h2>
+    <!-- EDITE: e-mail que receberá os pedidos (também no <script> lá embaixo) -->
+    <p>Preencha o formulário e a diretoria entra em contato. Ao enviar, abrirá o seu aplicativo de e-mail com a mensagem pronta.</p>
+    <form id="form" novalidate>
+      <label>Nome completo
+        <input name="nome" type="text" autocomplete="name" required>
+      </label>
+      <label>E-mail
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>Como quer participar?
+        <select name="tipo">
+          <option>Sócio contribuinte</option>
+          <option>Voluntário</option>
+          <option>Apenas receber novidades</option>
+        </select>
+      </label>
+      <label>Mensagem (opcional)
+        <textarea name="msg"></textarea>
+      </label>
+      <button class="btn" type="submit">Enviar pedido</button>
+      <p class="note" id="aviso" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="duvidas">
+    <h2>Dúvidas frequentes</h2>
+    <!-- EDITE: respostas reais -->
+    <details>
+      <summary>Quanto custa ser sócio?</summary>
+      <p>A contribuição é de R$ 20 por mês e ajuda a pagar materiais e eventos. Atividades abertas não exigem pagamento.</p>
+    </details>
+    <details>
+      <summary>Preciso morar no bairro?</summary>
+      <p>Não. Quem trabalha ou tem laços com a região também pode participar.</p>
+    </details>
+    <details>
+      <summary>Como posso ajudar sem contribuir com dinheiro?</summary>
+      <p>Participando dos mutirões, das reuniões ou oferecendo uma habilidade como voluntário.</p>
+    </details>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <!-- EDITE: dados públicos da associação -->
+    <p><strong>Associação Vila Nova</strong></p>
+    <p>CNPJ 00.000.000/0001-00 · Rua das Flores, 123, Vila Nova</p>
+    <p>contato@exemplo.org.br</p>
+    <p>© <span id="ano"></span> Associação Vila Nova</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // EDITE: e-mail que recebe os pedidos de associação
+  var DESTINO = "contato@exemplo.org.br";
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, aviso = document.getElementById("aviso");
+    if (!f.nome.value.trim() || !f.email.validity.valid) {
+      aviso.textContent = "Preencha seu nome e um e-mail válido.";
+      return;
+    }
+    var corpo = "Nome: " + f.nome.value + "\nE-mail: " + f.email.value +
+                "\nParticipação: " + f.tipo.value + "\n\n" + f.msg.value;
+    aviso.textContent = "Abrindo seu aplicativo de e-mail…";
+    window.location.href = "mailto:" + DESTINO +
+      "?subject=" + encodeURIComponent("Pedido de associação") +
+      "&body=" + encodeURIComponent(corpo);
+  });
+</script>
+</body>
+</html>
